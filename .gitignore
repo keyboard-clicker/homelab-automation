@@ -1,0 +1,53 @@
+# --- Ansible Specifics ---
+*.retry                  # Temporary files created when a playbook fails
+# Any local inventory
+inventory/local_hosts
+
+# --- Collections and Roles ---
+# Ignore installed dependencies (best practice is to install via requirements.yml)
+ansible_collections/
+roles/external/
+roles/vendor/
+
+# --- Environment and Dependencies ---
+.venv/                   # Python virtual environments
+venv/
+ENV/
+bin/
+lib/
+develop-eggs/
+dist/
+build/
+eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Logs and Temporary Files ---
+*.log                    # Ansible or system logs
+ansible.log
+.ansible/                # Local Ansible cache/temp directory
+/tmp/
+
+# --- Editor and OS Specific ---
+.idea/                   # JetBrains (PyCharm)
+.vscode/                 # VS Code (optional, can be kept for shared settings)
+.DS_Store                # macOS
+Thumbs.db                # Windows
+
+# Не коммитить vault пароль!
+vault_pass
+
+# Не коммитить секреты
+.private
+.secrets
+
+# Не коммитить расшифрованные vault файлы
+*.decrypted
+vault_unencrypted.yml
+
+# SSH ключи (если хранятся в inventory)
+ssh_keys
+*.pem
+*.key
+id_*
