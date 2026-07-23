@@ -1,0 +1,5 @@
+---
+# Common variables for all groups
+# Add shared configuration here
+
+ansible_port: 22

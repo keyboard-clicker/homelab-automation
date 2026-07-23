@@ -1,0 +1,3 @@
+---
+# VPN group variables - references vault variables
+# Connection details are stored in vault.yml (encrypted)

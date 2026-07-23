@@ -1,0 +1,9 @@
+---
+all:
+  children:
+    servers:
+      children:
+        vpn:
+          hosts:
+            vpn-server-0001:
+            vpn-server-0002:
