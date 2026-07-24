@@ -1,0 +1,3 @@
+# Sudoers file for {{ create_user_name }}
+# Managed by Ansible - do not edit manually
+{{ create_user_name }} ALL=(ALL) {{ 'NOPASSWD:' if create_user_sudo_nopasswd else '' }} {{ create_user_sudo_commands }}
