@@ -1,0 +1,24 @@
+---
+# Имя пользователя (обязательно)
+create_user_name: ""
+
+# Является ли пользователь sudo
+create_user_sudo: false
+
+# Команды доступные для sudo (ALL или конкретные команды)
+create_user_sudo_commands: "ALL"
+
+# Выполнять sudo без пароля
+create_user_sudo_nopasswd: false
+
+# Путь до SSH публичного ключа на control node
+create_user_ssh_key: ""
+
+# Разрешить ли логин по паролю
+create_user_password_login: false
+
+# Пароль пользователя (хеш). Обязателен если create_user_password_login: true
+# Сгенерировать хеш: 
+# mkpasswd --method=sha-512
+# openssl passwd -6 your_password
+create_user_password: ""

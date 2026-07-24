@@ -1,0 +1,40 @@
+---
+- name: Validate required variables
+  ansible.builtin.assert:
+    that:
+      - create_user_name | length > 0
+    fail_msg: "create_user_name is required and must not be empty"
+
+- name: Validate password when password login enabled
+  ansible.builtin.assert:
+    that:
+      - create_user_password is defined
+      - create_user_password | length > 0
+    fail_msg: "create_user_password is required when create_user_password_login is true"
+  when: create_user_password_login
+
+- name: Create user {{ create_user_name }}
+  ansible.builtin.user:
+    name: "{{ create_user_name }}"
+    create_home: yes
+    shell: /bin/bash
+    state: present
+    password_lock: "{{ not create_user_password_login }}"
+    password: "{{ create_user_password if create_user_password_login else omit }}"
+
+- name: Add SSH key for {{ create_user_name }}
+  ansible.builtin.authorized_key:
+    user: "{{ create_user_name }}"
+    state: present
+    key: "{{ lookup('file', create_user_ssh_key) }}"
+  when: create_user_ssh_key | length > 0
+
+- name: Configure sudo for {{ create_user_name }}
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: "/etc/sudoers.d/{{ create_user_name }}"
+    owner: root
+    group: root
+    mode: '0440'
+    validate: 'visudo -cf %s'
+  when: create_user_sudo
